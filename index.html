@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OCStack Steps</title>
+<style>
+  body {
+    background-color: #add8e6; /* light blue */
+    font-size: 20pt; /* base font size */
+    margin: 20px;
+    font-family: Arial, sans-serif;
+    color: #000000; /* black text */
+  }
+  h1 {
+    text-align: center;
+    font-size: 28pt;
+  }
+  .step-title {
+    color: #194D36;
+    background-color: #6495ED; /* cornflower blue */
+    font-weight: bold;
+    font-size: 26pt; /* increased by 30% */
+    padding: 5px 10px;
+    margin: 8px 0 2px 0;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .step-desc {
+    color: #000000; /* black text */
+    margin: 0 auto 10px auto;
+    font-size: 24pt; /* increased by 20% */
+    line-height: 1.4;
+    max-width: 600px;
+    text-align: left; /* left justified */
+  }
+  .step-desc a {
+    color: #0000ff;
+    text-decoration: underline;
+  }
+  .roam-link {
+    background: #8bc34a !important;
+  }
+  .roam-link:hover {
+    background: #7cb33a !important;
+  }
+</style>
+</head>
+<body>
+<a href="https://en.wikipedia.org/wiki/Electric_car" class="hamburger">☰</a>
+<h1>Openclaw Deployment with DigitalOcean and GitHub.</h1>
+<div id="steps"></div>
+<script>
+const steps = [
+  { title: "Create a DigitalOcean Account and Project", desc: "Navigate to <a href=\"https://www.digitalocean.com\" target=\"_blank\">DigitalOcean</a>, create an account, and go to the dashboard where you'll create a new Droplet project." },
+  { title: "Deploy the Ubuntu Droplet", desc: "Navigate to 'Create' and select 'Droplet' to begin configuration. For the image, choose Ubuntu (latest LTS) and finalize your selection with the following specifications: Regular Disk Type: SSD, Plan: 2 vCPU - 2 GB RAM - 60 GB SSD - 3 TB Transfer" },
+  { title: "Complete the Droplet creation and login to the 'Web Console", desc: "Complete the Droplet creation process and access the DigitalOcean Web Console to verify your deployment." },
+  { title: "Install Dependencies", desc: "Install core utilities with sudo apt install git curl build-essential -y." },
+  { title: "Clone OpenClaw Repository", desc: "Clone the repository: git clone https://github.com/idoot/openclaw.git; navigate to the cloned directory: cd openclaw." },
+  { title: "Complete Build", desc: "Install dependencies or compile as documentation specifies (e.g., npm install). Locate the config template (e.g., config.json.template)." },
+  { title: "Set Up OpenRouter Account", desc: "Register at <a href=\"https://openrouter.ai\" target=\"_blank\">OpenRouter.ai</a>, go to Payments, add at least $10 for activation." },
+  { title: "Generate OpenRouter API Key", desc: "Go to the Keys section, click Create Key, name it, and save the token securely in your password manager." },
+  { title: "Identify Free Models", desc: "Browse <a href=\"https://openrouter.ai\" target=\"_blank\">OpenRouter</a>'s models, find free ones (e.g., meta-llama/llama-3-8b-instruct:free). Copy identifiers to note temporarily." },
+  { title: "Create GitHub Account", desc: "Set up a new <a href=\"https://github.com\" target=\"_blank\">GitHub</a> account dedicated to this project via GitHub.com." },
+  { title: "Generate GitHub PAT", desc: "Click your profile -> Developer Settings -> Personal access tokens -> Generate new token. Select repo scope, then copy the generated token." },
+  { title: "Create Slack App", desc: "Go to <a href=\"https://api.slack.com/apps\" target=\"_blank\">api.slack.com/apps</a> and create a new app from scratch. Link it to your workspace." },
+  { title: "Configure Bot Scopes", desc: "Under Features, add chat:write, app_mentions:read, channels:history to Bot Token Scopes. Install and copy the Bot User OAuth Token (xoxb- prefix)." },
+  { title: "Launch OpenClaw", desc: "Duplicate config templates (cp .env.example .env). Edit with your API keys, invite the bot to a <a href=\"https://slack.com\" target=\"_blank\">Slack</a> channel, and run the starter script to start OpenClaw." }
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('steps');
+  steps.forEach((step, i) => {
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'step-title';
+    titleDiv.textContent = 'Step ' + (i+1) + ': ' + step.title;
+    container.appendChild(titleDiv);
+    const descDiv = document.createElement('div');
+    descDiv.className = 'step-desc';
+    descDiv.innerHTML = step.desc; // Changed from textContent to innerHTML to render links
+    container.appendChild(descDiv);
+  });
+});
+</script>
+</body>
+</html>
